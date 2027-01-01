@@ -66,7 +66,7 @@
 .rx-feature:hover{color:#fff;transform:translateX(3px);}
 .rx-icon{width:16px;color:#ff1b1b;font-size:15px;text-align:center;flex:none;text-shadow:0 0 8px rgba(255,0,0,.65);}
 .rx-prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;}
-.rx-price{position:relative;min-height:118px;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border:1px solid #202020;border-radius:12px;background:#050505;overflow:visible;}
+.rx-price{position:relative;cursor:pointer;text-decoration:none!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}.rx-price:hover{transform:translateY(-3px);border-color:#ff1b1b;box-shadow:0 12px 34px rgba(255,0,0,.22);}.rx-price:active{transform:scale(.985);}min-height:118px;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border:1px solid #202020;border-radius:12px;background:#050505;overflow:visible;}
 .rx-price-featured{border-color:#ff1b1b;box-shadow:0 0 20px rgba(255,0,0,.07);}
 .rx-price-info small{display:block;color:#666;font-size:9px;font-weight:800;letter-spacing:4px;}
 .rx-price-info h3{margin:5px 0 4px;color:#fff;font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;}
@@ -249,15 +249,15 @@ html,body{overflow-x:hidden;background:#000;}
       </div>
     </div>
     <div class="rx-prices">
-      <div class="rx-price">
+      <a class="rx-price" id="rx-buy-3m" href="https://wa.me/529364044844?text=Hola%20Revox%2C%20quiero%20comprar%20el%20Head%20Trick%20de%203%20meses." target="_blank" rel="noopener noreferrer">
         <div class="rx-price-info">
           <small>ACCESO</small>
           <h3>3 MESES</h3>
           <p>Acceso Premium</p>
         </div>
         <div class="rx-price-value" id="rx-price-3m">$15</div>
-      </div>
-      <div class="rx-price rx-price-featured">
+      </a>
+      <a class="rx-price rx-price-featured" id="rx-buy-life" href="https://wa.me/529364044844?text=Hola%20Revox%2C%20quiero%20comprar%20el%20Head%20Trick%20de%20por%20vida." target="_blank" rel="noopener noreferrer">
         <div class="rx-popular">MÁS POPULAR</div>
         <div class="rx-price-info">
           <small>ACCESO</small>
@@ -265,7 +265,7 @@ html,body{overflow-x:hidden;background:#000;}
           <p>Acceso Premium</p>
         </div>
         <div class="rx-price-value" id="rx-price-life">$20</div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -404,9 +404,12 @@ html,body{overflow-x:hidden;background:#000;}
     var p3=document.getElementById("rx-price-3m");
     var pl=document.getElementById("rx-price-life");
     if(!p3||!pl)return;
-    if(c==="MX"){p3.textContent=fmtMX(USD_3M*RATES.MX);pl.textContent=fmtMX(USD_LIFE*RATES.MX);return;}
-    if(c==="PE"){p3.textContent=fmtPE(USD_3M*RATES.PE);pl.textContent=fmtPE(USD_LIFE*RATES.PE);return;}
-    p3.textContent=PRICE_3M;pl.textContent=PRICE_LIFE;
+    if(c==="MX"){p3.textContent=fmtMX(USD_3M*RATES.MX);pl.textContent=fmtMX(USD_LIFE*RATES.MX);}
+    else if(c==="PE"){p3.textContent=fmtPE(USD_3M*RATES.PE);pl.textContent=fmtPE(USD_LIFE*RATES.PE);}
+    else{p3.textContent=PRICE_3M;pl.textContent=PRICE_LIFE;}
+    var b3=document.getElementById("rx-buy-3m"),bl=document.getElementById("rx-buy-life");
+    if(b3)b3.href="https://wa.me/529364044844?text="+encodeURIComponent("Hola Revox, quiero comprar el Head Trick de 3 meses ("+p3.textContent+").");
+    if(bl)bl.href="https://wa.me/529364044844?text="+encodeURIComponent("Hola Revox, quiero comprar el Head Trick de por vida ("+pl.textContent+").");
   }
   var country="";
   function refresh(){if(country)updatePrices(country);}
