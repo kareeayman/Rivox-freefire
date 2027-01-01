@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVOX — HEAD TRICK</title>
+<link rel="icon" type="image/webp" href="/logo.webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="REVOX HEAD TRICK — Precisión 90%. Aimbot, Aim Recoil, Aim Killer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700;800;900&display=swap">
+</head>
+<body style="margin:0;background:#000;">
+<style>
+
+/* ===================== RESET (scoped so it doesn't break Odoo) ===================== */
+.rizo-stats,.rizo-stats *,.rx-headtrick,.rx-headtrick *,.rizo-cta,.rizo-cta *,.rizo-faq,.rizo-faq *,.rizo-float-wa,.rizo-float-wa *{box-sizing:border-box;margin:0;padding:0;}
+.rizo-stats *::before,.rizo-stats *::after,.rx-headtrick *::before,.rx-headtrick *::after,.rizo-cta *::before,.rizo-cta *::after,.rizo-faq *::before,.rizo-faq *::after{box-sizing:border-box;}
+
+/* ===================== STATS ===================== */
+.rizo-stats{background:#0d0d0d;padding:50px 16px;font-family:'Inter',sans-serif;direction:ltr!important;}
+.rizo-stats-grid{display:flex;justify-content:center;align-items:center;max-width:700px;margin:0 auto;flex-wrap:wrap;}
+.rizo-stat-item{flex:1;min-width:140px;text-align:center;padding:30px 20px;position:relative;}
+.rizo-stat-item:not(:last-child)::after{content:"";position:absolute;right:0;top:20%;height:60%;width:1px;background:#222;}
+.rizo-stat-label{font-size:13px;font-weight:600;color:#ccc;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.rizo-stat-number{font-family:'Bangers',cursive;font-size:48px;letter-spacing:2px;line-height:1;opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.rizo-stat-number.visible{opacity:1;transform:translateY(0);}
+@media(max-width:480px){.rizo-stat-item{min-width:110px;padding:20px 10px;}.rizo-stat-number{font-size:36px;}.rizo-stat-label{font-size:11px;}}
+
+/* ===================== HEAD TRICK ===================== */
+.rx-headtrick{position:relative;width:100%;overflow:hidden;background:#030303;padding:55px 20px;color:#fff;}
+.rx-container{position:relative;z-index:5;max-width:920px;margin:auto;}
+.rx-glow{position:absolute;width:520px;height:520px;top:-220px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,0,0,.14) 0%,rgba(255,0,0,.04) 35%,transparent 70%);animation:rxGlow 5s ease-in-out infinite;pointer-events:none;}
+.rx-grid{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(rgba(255,0,0,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,0,.25) 1px,transparent 1px);background-size:42px 42px;animation:rxGrid 12s linear infinite;pointer-events:none;}
+.rx-line{position:absolute;height:1px;width:320px;background:linear-gradient(90deg,transparent,rgba(255,0,0,.7),transparent);opacity:.4;animation:rxLine 5s linear infinite;pointer-events:none;}
+.rx-line-1{top:18%;left:-320px;}
+.rx-line-2{top:76%;right:-320px;animation-delay:2.5s;}
+.rx-header{text-align:center;margin-bottom:28px;}
+.rx-brand{color:#ff2020;font-size:12px;font-weight:800;letter-spacing:6px;margin-bottom:6px;}
+.rx-title{margin:0;color:#fff;font-family:Impact,"Arial Black","Trebuchet MS",sans-serif;font-size:clamp(48px,8vw,78px);font-style:italic;letter-spacing:2px;transform:skewX(-8deg);text-shadow:0 0 5px rgba(255,255,255,.2),0 0 18px rgba(255,0,0,.3);animation:rxTitle 3s ease-in-out infinite;}
+.rx-info{position:relative;display:grid;grid-template-columns:235px 1fr;gap:45px;align-items:center;padding:28px 32px;border:1px solid #1c1c1c;border-radius:14px;background:linear-gradient(135deg,rgba(255,0,0,.025),rgba(255,255,255,.01));box-shadow:0 0 35px rgba(0,0,0,.55);}
+.rx-accuracy{position:relative;text-align:center;padding-right:40px;border-right:1px solid #242424;}
+.rx-hud{position:relative;width:145px;height:145px;margin:0 auto 8px;}
+.rx-target{position:absolute;width:145px;height:145px;left:0;top:0;animation:rxTargetFloat 4s ease-in-out infinite;}
+.rx-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;}
+.rx-ring-outer{width:140px;height:140px;border:1px dashed rgba(255,25,25,.55);animation:rxRotate 10s linear infinite;}
+.rx-ring-middle{width:110px;height:110px;border:1px solid rgba(255,25,25,.35);border-top-color:#ff1b1b;border-bottom-color:transparent;animation:rxRotateReverse 7s linear infinite;}
+.rx-ring-inner{width:82px;height:82px;border:1px dashed rgba(255,255,255,.25);}
+.rx-cross{position:absolute;background:rgba(255,30,30,.55);z-index:2;}
+.rx-cross-h{width:138px;height:1px;left:3px;top:28%;}
+.rx-cross-v{width:1px;height:138px;left:50%;top:3px;}
+.rx-person{position:absolute;width:52px;height:65px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;animation:rxPerson 4s ease-in-out infinite;}
+.rx-person-head{position:absolute;width:25px;height:29px;left:50%;top:0;transform:translateX(-50%);border:2px solid rgba(255,255,255,.9);border-radius:50% 50% 46% 46%;box-shadow:0 0 5px rgba(255,255,255,.18);}
+.rx-person-neck{position:absolute;width:13px;height:10px;left:50%;top:27px;transform:translateX(-50%);border-left:2px solid rgba(255,255,255,.75);border-right:2px solid rgba(255,255,255,.75);}
+.rx-person-body{position:absolute;width:42px;height:25px;left:50%;bottom:3px;transform:translateX(-50%);border:2px solid rgba(255,255,255,.75);border-bottom:0;border-radius:24px 24px 0 0;}
+.rx-aim-point{position:absolute;width:8px;height:8px;left:50%;top:38%;transform:translate(-50%,-50%);background:#ff1515;border-radius:50%;z-index:20;box-shadow:0 0 7px #ff1515,0 0 15px #ff1515,0 0 28px rgba(255,0,0,.8);animation:rxAimPulse 1.2s ease-in-out infinite;}
+.rx-hit{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);color:#ff1515;font-size:23px;font-weight:900;line-height:1;z-index:21;text-shadow:0 0 7px #ff1515,0 0 15px rgba(255,0,0,.9);animation:rxHit 1.8s ease-in-out infinite;}
+.rx-scanner{position:absolute;width:125px;height:1px;left:10px;top:0;background:linear-gradient(90deg,transparent,#ff1717,transparent);opacity:.8;animation:rxScan 2.8s linear infinite;}
+.rx-label{color:#fff;font-size:14px;font-weight:800;letter-spacing:4px;margin-top:3px;}
+.rx-percent{margin-top:-7px;color:#fff;font-family:Impact,"Arial Black",sans-serif;font-size:78px;font-style:italic;line-height:.95;letter-spacing:-4px;text-shadow:0 0 8px rgba(255,255,255,.12);animation:rxNumber 2.5s ease-in-out infinite;}
+.rx-percent span{color:#ff1717;font-size:32px;margin-left:3px;}
+.rx-aim{display:inline-block;margin-top:8px;padding:6px 14px;color:#ff1717;border:1px solid rgba(255,20,20,.45);border-radius:5px;font-size:10px;font-weight:900;letter-spacing:4px;box-shadow:0 0 10px rgba(255,0,0,.08);animation:rxAim 2.5s ease-in-out infinite;}
+.rx-features{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:0;}
+.rx-feature{min-height:58px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #191919;color:#e9e9e9;font-size:12px;font-weight:700;transition:color .25s ease,transform .25s ease;}
+.rx-feature:hover{color:#fff;transform:translateX(3px);}
+.rx-icon{width:16px;color:#ff1b1b;font-size:15px;text-align:center;flex:none;text-shadow:0 0 8px rgba(255,0,0,.65);}
+.rx-prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;}
+.rx-price{position:relative;min-height:118px;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border:1px solid #202020;border-radius:12px;background:#050505;overflow:visible;}
+.rx-price-featured{border-color:#ff1b1b;box-shadow:0 0 20px rgba(255,0,0,.07);}
+.rx-price-info small{display:block;color:#666;font-size:9px;font-weight:800;letter-spacing:4px;}
+.rx-price-info h3{margin:5px 0 4px;color:#fff;font-family:Impact,"Arial Black",sans-serif;font-size:20px;font-style:italic;}
+.rx-price-info p{margin:0;color:#555;font-size:9px;letter-spacing:1px;}
+.rx-price-value{color:#fff;font-family:Impact,"Arial Black",sans-serif;font-size:43px;font-style:italic;letter-spacing:-2px;text-shadow:0 0 14px rgba(255,255,255,.12);}
+.rx-price-featured .rx-price-value{color:#ff1b1b;text-shadow:0 0 16px rgba(255,0,0,.25);}
+.rx-popular{position:absolute;right:0;top:-11px;padding:4px 12px;background:#ff1b1b;color:#fff;border-radius:20px;font-size:9px;font-weight:900;letter-spacing:.5px;animation:rxPopular 2.5s ease-in-out infinite;}
+@media(max-width:700px){.rx-headtrick{padding:40px 14px;}.rx-info{grid-template-columns:1fr;gap:25px;padding:24px 18px;}.rx-accuracy{padding-right:0;padding-bottom:25px;border-right:0;border-bottom:1px solid #242424;}.rx-features{grid-template-columns:1fr;}.rx-prices{grid-template-columns:1fr;}.rx-price{min-height:105px;}.rx-price-value{font-size:38px;}}
+@media(prefers-reduced-motion:reduce){.rx-headtrick *,.rx-headtrick *::before,.rx-headtrick *::after{animation:none!important;}}
+
+/* ===================== CTA ===================== */
+.rizo-cta{background:#000!important;padding:80px 16px;font-family:'Inter',sans-serif;direction:ltr!important;text-align:center;position:relative;overflow:hidden;}
+.rizo-cta::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(37,211,102,.06) 0%,transparent 70%);pointer-events:none;}
+.rizo-cta-label{font-size:13px;font-weight:800;letter-spacing:2px;color:#fff;text-transform:uppercase;margin-bottom:12px;position:relative;}
+.rizo-cta-title{font-family:'Bangers',cursive;font-size:48px;font-style:italic;color:#fff;letter-spacing:3px;margin-bottom:10px;line-height:1.1;position:relative;}
+.rizo-cta-title span{color:#25D366;}
+.rizo-cta-sub{font-size:14px;color:#777;margin:0 auto 48px;max-width:360px;position:relative;}
+.rizo-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;background:transparent;border:2px solid #25D366;color:#fff!important;text-decoration:none!important;font-family:'Inter',sans-serif;font-size:17px;font-weight:800;padding:22px 56px;border-radius:6px;position:relative;overflow:hidden;transition:all .3s ease;letter-spacing:.5px;z-index:1;}
+.rizo-cta-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:#25D366;transition:left .3s ease;z-index:-1;}
+.rizo-cta-btn:hover::before{left:0;}
+.rizo-cta-btn:hover{color:#000!important;box-shadow:0 0 40px rgba(37,211,102,.4);transform:translateY(-2px);}
+.rizo-cta-btn:active{transform:scale(.97);}
+.rizo-cta-icon{width:28px;height:28px;flex-shrink:0;position:relative;z-index:1;}
+.rizo-cta-btn-text{position:relative;z-index:1;}
+.rizo-cta-pulse{display:inline-block;width:10px;height:10px;background:#25D366;border-radius:50%;margin-right:6px;animation:ctaPulse 1.5s infinite;vertical-align:middle;}
+.rizo-cta-note{margin-top:20px;font-size:12px;color:#666;position:relative;}
+@media(max-width:480px){.rizo-cta-title{font-size:38px;}.rizo-cta-btn{padding:18px 28px;font-size:15px;}}
+
+/* ===================== FAQ ===================== */
+.rizo-faq{background:#000!important;padding:80px 16px;font-family:'Inter',sans-serif;direction:ltr!important;}
+.rizo-faq-header{text-align:center;margin-bottom:48px;}
+.rizo-faq-label{font-size:12px;font-weight:700;letter-spacing:3px;color:#777;text-transform:uppercase;margin-bottom:10px;}
+.rizo-faq-title{font-family:'Bangers',cursive;font-size:42px;font-style:italic;color:#fff;letter-spacing:2px;margin-bottom:8px;}
+.rizo-faq-title span{color:#ff6b6b;}
+.rizo-faq-sub{font-size:14px;color:#777;}
+.rizo-faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.rizo-faq-item{background:#0a0a0a;border:1px solid #1a1a1a;border-radius:10px;overflow:hidden;}
+.rizo-faq-item input[type="checkbox"]{display:none;}
+.rizo-faq-item input:checked~.rizo-faq-body{max-height:500px;padding:0 24px 22px;}
+.rizo-faq-item input:checked~label .rizo-faq-arrow{transform:rotate(180deg);color:#ff6b6b;}
+.rizo-faq-item input:checked~label{border-color:#ff6b6b;}
+label.rizo-faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;cursor:pointer;user-select:none;border:1px solid transparent;border-radius:10px;transition:border-color .3s ease;}
+.rizo-faq-q-left{display:flex;align-items:center;gap:14px;}
+.rizo-faq-num{font-family:'Bangers',cursive;font-size:22px;color:#ff6b6b;letter-spacing:1px;min-width:28px;}
+.rizo-faq-q-text{font-size:14px;font-weight:700;color:#fff;line-height:1.4;}
+.rizo-faq-arrow{width:20px;height:20px;flex-shrink:0;color:#777;transition:transform .3s ease,color .3s ease;}
+.rizo-faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;padding:0 24px;}
+.rizo-faq-a-inner{font-size:13px;color:#aaa;line-height:1.7;border-top:1px solid #1a1a1a;padding-top:16px;}
+.rizo-faq-a-inner strong{color:#fff;font-weight:700;}
+.rizo-faq-a-inner .highlight{color:#39FF14;font-weight:600;}
+.rizo-faq-a-inner ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.rizo-faq-a-inner ul li{display:flex;align-items:flex-start;gap:8px;color:#aaa;font-size:13px;}
+.rizo-faq-a-inner ul li::before{content:"✓";color:#39FF14;font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* ===================== FLOATING WA BUTTON ===================== */
+.rizo-float-wa{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;align-items:center;justify-content:center;width:58px;height:58px;background:#25D366;border-radius:50%;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease;}
+.rizo-float-wa:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,.65);}
+.rizo-float-wa svg{width:30px;height:30px;fill:#fff;}
+.rizo-float-wa-ring{position:absolute;width:58px;height:58px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:floatRing 1.8s ease-out infinite;}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes rxGlow{0%,100%{opacity:.65;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.08);}}
+@keyframes rxGrid{from{background-position:0 0;}to{background-position:42px 42px;}}
+@keyframes rxLine{0%{transform:translateX(0);opacity:0;}15%{opacity:.45;}85%{opacity:.45;}100%{transform:translateX(calc(100vw + 640px));opacity:0;}}
+@keyframes rxRotate{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+@keyframes rxRotateReverse{from{transform:translate(-50%,-50%) rotate(360deg);}to{transform:translate(-50%,-50%) rotate(0deg);}}
+@keyframes rxTargetFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+@keyframes rxPerson{0%,100%{transform:translate(-50%,-50%);}50%{transform:translate(-50%,calc(-50% - 1px));}}
+@keyframes rxAimPulse{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(.9);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.25);}}
+@keyframes rxHit{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.85);}35%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}65%{opacity:.35;transform:translate(-50%,-50%) scale(1);}}
+@keyframes rxScan{0%{top:5px;opacity:0;}15%{opacity:.8;}85%{opacity:.8;}100%{top:140px;opacity:0;}}
+@keyframes rxTitle{0%,100%{text-shadow:0 0 5px rgba(255,255,255,.2),0 0 18px rgba(255,0,0,.3);}50%{text-shadow:0 0 8px rgba(255,255,255,.3),0 0 28px rgba(255,0,0,.5);}}
+@keyframes rxNumber{0%,100%{transform:scale(1);}50%{transform:scale(1.015);}}
+@keyframes rxAim{0%,100%{box-shadow:0 0 10px rgba(255,0,0,.08);}50%{box-shadow:0 0 18px rgba(255,0,0,.2);}}
+@keyframes rxPopular{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6);}70%{box-shadow:0 0 0 8px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+@keyframes floatRing{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.7);opacity:0;}}
+
+/* ===== PERFORMANCE / OVERFLOW SAFETY (same look) ===== */
+html,body{overflow-x:hidden;background:#000;}
+.rizo-cta,.rizo-faq{content-visibility:auto;contain-intrinsic-size:auto 600px;}
+.rx-grid{animation:none;}
+.rx-scanner{animation:rxScanT 2.8s linear infinite;}
+@keyframes rxScanT{0%{transform:translateY(5px);opacity:0;}15%{opacity:.8;}85%{opacity:.8;}100%{transform:translateY(140px);opacity:0;}}
+@media(max-width:700px){
+  .rx-glow{width:340px;height:340px;}
+  .rx-info{box-shadow:none;}
+  .rizo-cta-btn{max-width:100%;}
+  .rizo-faq-q-text{overflow-wrap:break-word;}
+}
+
+@media(max-width:700px){.rx-title{font-size:clamp(38px,12.5vw,64px);white-space:nowrap;}}
+@media(max-width:480px){.rizo-stat-item{min-width:100px;padding:18px 6px;}.rizo-stat-label{font-size:10px;}.rizo-stat-number{font-size:32px;}}
+@media(max-width:380px){.rizo-float-wa{width:48px;height:48px;bottom:16px;right:16px;}.rizo-float-wa svg{width:24px;height:24px;}.rizo-float-wa-ring{width:48px;height:48px;}}
+</style>
+
+<section class="rizo-stats" style="direction:ltr!important;">
+  <div class="rizo-stats-grid">
+    <div class="rizo-stat-item">
+      <div class="rizo-stat-label">Clientes</div>
+      <div class="rizo-stat-number" style="color:#ff6b6b;" data-target="300" data-prefix="+">0</div>
+    </div>
+    <div class="rizo-stat-item">
+      <div class="rizo-stat-label">Años de experiencia</div>
+      <div class="rizo-stat-number" style="color:#FFD700;" data-target="4" data-prefix="">0</div>
+    </div>
+    <div class="rizo-stat-item">
+      <div class="rizo-stat-label">Cuentas baneadas</div>
+      <div class="rizo-stat-number" style="color:#39FF14;" data-target="0" data-prefix="">0</div>
+    </div>
+  </div>
+</section>
+
+<section class="rx-headtrick">
+  <div class="rx-glow"></div>
+  <div class="rx-grid"></div>
+  <div class="rx-line rx-line-1"></div>
+  <div class="rx-line rx-line-2"></div>
+  <div class="rx-container">
+    <div class="rx-header">
+      <img src="/logo.webp" alt="REVOX" width="112" height="112" fetchpriority="high" style="width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,27,27,.65);box-shadow:0 0 28px rgba(255,0,0,.35);margin-bottom:14px;">
+      <div class="rx-brand">REVOX</div>
+      <h2 class="rx-title">HEAD TRICK</h2>
+    </div>
+    <div class="rx-info">
+      <div class="rx-accuracy">
+        <div class="rx-hud">
+          <div class="rx-target">
+            <div class="rx-ring rx-ring-outer"></div>
+            <div class="rx-ring rx-ring-middle"></div>
+            <div class="rx-ring rx-ring-inner"></div>
+            <div class="rx-cross rx-cross-h"></div>
+            <div class="rx-cross rx-cross-v"></div>
+            <div class="rx-person">
+              <div class="rx-person-head"></div>
+              <div class="rx-person-neck"></div>
+              <div class="rx-person-body"></div>
+            </div>
+            <div class="rx-aim-point"></div>
+            <div class="rx-hit">+</div>
+          </div>
+          <div class="rx-scanner"></div>
+        </div>
+        <div class="rx-label">PRECISIÓN</div>
+        <div class="rx-percent">90<span>%</span></div>
+        <div class="rx-aim">AIMBOT</div>
+      </div>
+      <div class="rx-features">
+        <div class="rx-feature"><span class="rx-icon">✦</span><span>Pack Sensi Gratis</span></div>
+        <div class="rx-feature"><span class="rx-icon">◉</span><span>Aim Bot</span></div>
+        <div class="rx-feature"><span class="rx-icon">ϟ</span><span>Aim Recoil</span></div>
+        <div class="rx-feature"><span class="rx-icon">◆</span><span>Aim Killer</span></div>
+        <div class="rx-feature"><span class="rx-icon">◎</span><span>Aim Neck</span></div>
+        <div class="rx-feature"><span class="rx-icon">✓</span><span>Protección Para Tu Cuenta Principal</span></div>
+      </div>
+    </div>
+    <div class="rx-prices">
+      <div class="rx-price">
+        <div class="rx-price-info">
+          <small>ACCESO</small>
+          <h3>3 MESES</h3>
+          <p>Acceso Premium</p>
+        </div>
+        <div class="rx-price-value" id="rx-price-3m">$15</div>
+      </div>
+      <div class="rx-price rx-price-featured">
+        <div class="rx-popular">MÁS POPULAR</div>
+        <div class="rx-price-info">
+          <small>ACCESO</small>
+          <h3>DE POR VIDA</h3>
+          <p>Acceso Premium</p>
+        </div>
+        <div class="rx-price-value" id="rx-price-life">$20</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rizo-cta" style="background:#000!important;direction:ltr!important;">
+  <p class="rizo-cta-label">⚡ Domina el juego ahora mismo</p>
+  <p class="rizo-cta-title">Contáctanos <span>Ahora</span></p>
+  <p class="rizo-cta-sub">Respuesta inmediata — te ayudamos a elegir el producto ideal para ti.</p>
+  <a href="https://wa.me/529364044844?text=Hola%20Revox%2C%20quiero%20comprar%20el%20Head%20Trick%2090%25.%20Cu%C3%A9ntame%20m%C3%A1s%20detalles." target="_blank" rel="noopener noreferrer" class="rizo-cta-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" class="rizo-cta-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.531 5.845L0 24l6.335-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm6.006 16.58c-.253.713-1.473 1.36-2.028 1.446-.516.078-1.17.11-1.887-.118-.435-.138-.993-.322-1.71-.63-3.01-1.303-4.974-4.352-5.124-4.553-.146-.2-1.19-1.584-1.19-3.022 0-1.437.752-2.143 1.019-2.437.267-.293.582-.366.776-.366.194 0 .388.002.558.01.18.009.42-.068.657.502.245.587.832 2.025.904 2.173.073.147.122.318.024.513-.097.194-.146.316-.291.487-.146.17-.307.38-.438.51-.146.145-.298.303-.128.595.17.291.754 1.245 1.617 2.017 1.111.993 2.048 1.3 2.34 1.447.29.146.46.122.63-.073.17-.195.729-.852.924-1.144.194-.293.388-.243.657-.146.268.097 1.7.803 1.993.95.292.146.486.218.558.34.073.122.073.706-.18 1.42z"></path>
+    </svg>
+    <span class="rizo-cta-btn-text"><span class="rizo-cta-pulse"></span>Contáctanos por WhatsApp</span>
+  </a>
+  <p class="rizo-cta-note">Tiempo de respuesta: menos de 5 minutos</p>
+</section>
+
+<section class="rizo-faq" style="background:#000!important;direction:ltr!important;">
+  <div class="rizo-faq-header">
+    <p class="rizo-faq-label">Preguntas frecuentes</p>
+    <p class="rizo-faq-title">Tus dudas, <span>resueltas</span></p>
+    <p class="rizo-faq-sub">Todo lo que necesitas saber antes de comprar</p>
+  </div>
+  <div class="rizo-faq-list">
+    <div class="rizo-faq-item">
+      <input type="checkbox" id="rizo-faq1">
+      <label class="rizo-faq-q" for="rizo-faq1">
+        <div class="rizo-faq-q-left"><span class="rizo-faq-num">01</span><span class="rizo-faq-q-text">¿Los productos son de por vida o tendré que volver a pagar?</span></div>
+        <svg class="rizo-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </label>
+      <div class="rizo-faq-body"><div class="rizo-faq-a-inner">
+        <strong>El pago es único y de por vida.</strong> Sin suscripciones ni pagos adicionales. El producto se actualiza periódicamente para garantizar la máxima seguridad — las actualizaciones se envían directamente a ti o puedes actualizarlo desde dentro del producto. <span class="highlight">El proceso es simple y viene incluido con la guía de activación.</span>
+      </div></div>
+    </div>
+    <div class="rizo-faq-item">
+      <input type="checkbox" id="rizo-faq2">
+      <label class="rizo-faq-q" for="rizo-faq2">
+        <div class="rizo-faq-q-left"><span class="rizo-faq-num">02</span><span class="rizo-faq-q-text">¿Hay garantía si mi cuenta es baneada?</span></div>
+        <svg class="rizo-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </label>
+      <div class="rizo-faq-body"><div class="rizo-faq-a-inner">
+        <strong>Sí, contamos con garantía.</strong> Si tu cuenta es baneada, evaluamos el valor de tu cuenta y te lo enviamos. <span class="highlight">Condición: debes tener prueba de que el ban fue causado por nuestro producto</span> — es decir, no haber usado otros productos no seguros junto con el nuestro.
+      </div></div>
+    </div>
+    <div class="rizo-faq-item">
+      <input type="checkbox" id="rizo-faq3">
+      <label class="rizo-faq-q" for="rizo-faq3">
+        <div class="rizo-faq-q-left"><span class="rizo-faq-num">03</span><span class="rizo-faq-q-text">¿Cómo funciona el sistema para ganar dinero revendiendo?</span></div>
+        <svg class="rizo-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </label>
+      <div class="rizo-faq-body"><div class="rizo-faq-a-inner">
+        Algo que <strong>no encontrarás en ningún otro producto.</strong> Hemos ayudado a más de <span class="highlight">+300 jugadores</span> a mejorar su nivel — y ahora añadimos algo único: al comprar, puedes revender el producto y obtener una guía completa con todas las estrategias de venta y marketing. <strong>Tú pones el precio, tú te quedas con las ganancias.</strong>
+      </div></div>
+    </div>
+    <div class="rizo-faq-item">
+      <input type="checkbox" id="rizo-faq4">
+      <label class="rizo-faq-q" for="rizo-faq4">
+        <div class="rizo-faq-q-left"><span class="rizo-faq-num">04</span><span class="rizo-faq-q-text">¿Por qué no tienen contenido en redes sociales?</span></div>
+        <svg class="rizo-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </label>
+      <div class="rizo-faq-body"><div class="rizo-faq-a-inner">
+        Somos una <strong>empresa de programación</strong> con múltiples proyectos activos y gestionamos más de una agencia. Por eso, lamentablemente no tenemos tiempo para producir contenido. <span class="highlight">Nos apoyamos en métodos de marketing directo</span> que nos han dado excelentes resultados hasta ahora.
+      </div></div>
+    </div>
+    <div class="rizo-faq-item">
+      <input type="checkbox" id="rizo-faq5">
+      <label class="rizo-faq-q" for="rizo-faq5">
+        <div class="rizo-faq-q-left"><span class="rizo-faq-num">05</span><span class="rizo-faq-q-text">¿Viene con una guía de activación completa?</span></div>
+        <svg class="rizo-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </label>
+      <div class="rizo-faq-body"><div class="rizo-faq-a-inner">
+        <strong>Sí, completamente.</strong> Al comprar recibes un sistema completo que incluye:
+        <ul>
+          <li>Guía de activación paso a paso con explicación detallada de cada etapa</li>
+          <li>Sistema completo para ayudarte a instalar correctamente el producto</li>
+          <li>Cómo aprovechar al máximo el <span class="highlight">paquete completo de sensi</span></li>
+          <li>Número de soporte directo disponible para ayudarte en cualquier momento</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/529364044844?text=Hola%20Revox%2C%20quiero%20comprar%20el%20Head%20Trick%2090%25.%20Cu%C3%A9ntame%20m%C3%A1s%20detalles." target="_blank" rel="noopener noreferrer" class="rizo-float-wa" aria-label="WhatsApp">
+  <div class="rizo-float-wa-ring"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.531 5.845L0 24l6.335-1.508A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm6.006 16.58c-.253.713-1.473 1.36-2.028 1.446-.516.078-1.17.11-1.887-.118-.435-.138-.993-.322-1.71-.63-3.01-1.303-4.974-4.352-5.124-4.553-.146-.2-1.19-1.584-1.19-3.022 0-1.437.752-2.143 1.019-2.437.267-.293.582-.366.776-.366.194 0 .388.002.558.01.18.009.42-.068.657.502.245.587.832 2.025.904 2.173.073.147.122.318.024.513-.097.194-.146.316-.291.487-.146.17-.307.38-.438.51-.146.145-.298.303-.128.595.17.291.754 1.245 1.617 2.017 1.111.993 2.048 1.3 2.34 1.447.29.146.46.122.63-.073.17-.195.729-.852.924-1.144.194-.293.388-.243.657-.146.268.097 1.7.803 1.993.95.292.146.486.218.558.34.073.122.073.706-.18 1.42z"></path>
+  </svg>
+</a>
+
+<script>
+/* ===== STATS COUNT ===== */
+(function(){
+  var root=document.querySelector('.rizo-stats');
+  var nums=document.querySelectorAll('.rizo-stat-number');
+  if(!root||!nums.length)return;
+  var started=false;
+  function animateCount(el){
+    var target=parseInt(el.getAttribute('data-target'),10)||0;
+    var prefix=el.getAttribute('data-prefix')||'';
+    var duration=1800,start=null;
+    el.classList.add('visible');
+    if(target===0){el.textContent=prefix+'0';return;}
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/duration,1);
+      var ease=1-Math.pow(1-p,3);
+      el.textContent=prefix+Math.floor(ease*target);
+      if(p<1)requestAnimationFrame(step);
+      else el.textContent=prefix+target;
+    }
+    requestAnimationFrame(step);
+  }
+  function startAll(){
+    if(started)return;
+    started=true;
+    nums.forEach(function(el,i){setTimeout(function(){animateCount(el);},i*200);});
+  }
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){startAll();observer.disconnect();}});
+    },{threshold:0.3});
+    observer.observe(root);
+    setTimeout(startAll,4000); /* fallback so numbers never stay hidden */
+  }else{startAll();}
+})();
+
+/* ===== DYNAMIC PRICES ===== */
+(function(){
+  var PRICE_3M="$15",PRICE_LIFE="$20";
+  var USD_3M=15,USD_LIFE=20;
+  var RATES={MX:17,PE:3.8}; /* fallback only, replaced by live rate */
+  function fmtMX(v){return Math.round(v)+" MXN";}
+  function fmtPE(v){return "S/ "+Math.round(v);}
+  function updatePrices(c){
+    var p3=document.getElementById("rx-price-3m");
+    var pl=document.getElementById("rx-price-life");
+    if(!p3||!pl)return;
+    if(c==="MX"){p3.textContent=fmtMX(USD_3M*RATES.MX);pl.textContent=fmtMX(USD_LIFE*RATES.MX);return;}
+    if(c==="PE"){p3.textContent=fmtPE(USD_3M*RATES.PE);pl.textContent=fmtPE(USD_LIFE*RATES.PE);return;}
+    p3.textContent=PRICE_3M;pl.textContent=PRICE_LIFE;
+  }
+  var country="";
+  function refresh(){if(country)updatePrices(country);}
+  function setRates(mx,pe){
+    if(mx>0)RATES.MX=mx;
+    if(pe>0)RATES.PE=pe;
+    refresh();
+  }
+  /* Live USD->MXN/PEN rate, fetched fresh on every visit */
+  fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error();return r.json();})
+    .then(function(d){if(d&&d.rates)setRates(d.rates.MXN,d.rates.PEN);else throw new Error();})
+    .catch(function(){
+      fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN,PEN",{cache:"no-store"})
+        .then(function(r){if(!r.ok)throw new Error();return r.json();})
+        .then(function(d){if(d&&d.rates)setRates(d.rates.MXN,d.rates.PEN);})
+        .catch(function(){});
+    });
+  var done=false;
+  function apply(c){if(done||!c)return;done=true;country=String(c).toUpperCase();updatePrices(country);}
+  function fromTimezone(){
+    try{
+      var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||"";
+      if(/Mexico|Monterrey|Tijuana|Mazatlan|Chihuahua|Hermosillo|Cancun|Merida|Matamoros|Ojinaga|Bahia_Banderas/.test(tz))return "MX";
+      if(/Lima/.test(tz))return "PE";
+    }catch(e){}
+    return "";
+  }
+  /* 1) Cloudflare trace (same domain, based on visitor IP) */
+  try{
+    fetch("/cdn-cgi/trace",{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error();return r.text();})
+      .then(function(t){var m=t.match(/loc=([A-Z]{2})/);if(m)apply(m[1]);else throw new Error();})
+      .catch(function(){
+        /* 2) ipwho.is */
+        fetch("https://ipwho.is/")
+          .then(function(r){if(!r.ok)throw new Error();return r.json();})
+          .then(function(d){if(d&&d.country_code)apply(d.country_code);else throw new Error();})
+          .catch(function(){
+            /* 3) ipapi.co */
+            fetch("https://ipapi.co/json/")
+              .then(function(r){if(!r.ok)throw new Error();return r.json();})
+              .then(function(d){if(d&&d.country_code)apply(d.country_code);else throw new Error();})
+              .catch(function(){apply(fromTimezone()||"US");});
+          });
+      });
+  }catch(e){apply(fromTimezone()||"US");}
+  setTimeout(function(){apply(fromTimezone()||"US");},6000);
+})();
+</script>
+</body>
+</html>
